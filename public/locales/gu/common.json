@@ -93,7 +93,14 @@
     },
     "newStatus": "નવી સ્થિતિ",
     "notesOptional": "નોંધ (વૈકલ્પિક)",
-    "statusUpdated": "રૂમની સ્થિતિ અપડેટ થઈ"
+    "statusUpdated": "રૂમની સ્થિતિ અપડેટ થઈ",
+    "allStatuses": "બધી સ્થિતિ",
+    "allTypes": "બધા પ્રકાર",
+    "count_one": "{{count}} રૂમ",
+    "count_other": "{{count}} રૂમ",
+    "updateTitle": "રૂમ {{room}}: સ્થિતિ બદલો",
+    "title": "રૂમ {{room}}",
+    "perNight": "{{rate}} પ્રતિ રાત"
   },
   "guest": {
     "firstName": "પ્રથમ નામ",
@@ -144,7 +151,8 @@
     "markInspected": "તપાસેલ તરીકે નોંધો",
     "markClean": "સ્વચ્છ તરીકે નોંધો",
     "markDirty": "ગંદો તરીકે નોંધો",
-    "clearDnd": "ખલેલ પાડશો નહીં હટાવો"
+    "clearDnd": "ખલેલ પાડશો નહીં હટાવો",
+    "nothingHere": "આ ફિલ્ટરમાં કોઈ રૂમ નથી."
   },
   "reports": {
     "daily": "દૈનિક રિપોર્ટ",
@@ -249,7 +257,13 @@
     "todayDepartures": "આજના પ્રસ્થાન",
     "quickActions": "ઝડપી ક્રિયાઓ",
     "occupancyRate": "ઓક્યુપન્સી દર",
-    "ofSellable": "{{rooms}} વેચી શકાય તેવા રૂમમાંથી"
+    "ofSellable": "{{rooms}} વેચી શકાય તેવા રૂમમાંથી",
+    "headline": "{{total}} માંથી {{available}} રૂમ ઉપલબ્ધ",
+    "summary": "{{occupied}} ભરેલા, {{rate}}% ઑક્યુપન્સી",
+    "roomRack": "રૂમ બોર્ડ",
+    "dueOut": "આજે ચેક-આઉટ",
+    "arriving": "આવનાર",
+    "vacant": "બુકિંગ માટે તૈયાર"
   },
   "filters": {
     "all": "બધા",

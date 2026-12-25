@@ -34,7 +34,7 @@ export default function RegistrationCardPage() {
     <Sheet title={t('documents.registrationCard')} backHref={`/reservations/${r.id}`}>
       <div className="space-y-7">
         <section>
-          <h2 className="mb-3 text-sm font-bold uppercase tracking-wider">{t('documents.guestDetails')}</h2>
+          <h2 className="mb-3 text-sm font-bold">{t('documents.guestDetails')}</h2>
           <div className="grid grid-cols-2 gap-x-6 gap-y-4">
             <Field label={t('documents.fullName')} value={g ? `${g.first_name} ${g.last_name}` : ''} className="col-span-2" />
             <Field label={t('guest.address')} value={g?.address} className="col-span-2" />
@@ -48,7 +48,7 @@ export default function RegistrationCardPage() {
         </section>
 
         <section>
-          <h2 className="mb-3 text-sm font-bold uppercase tracking-wider">{t('documents.stayDetails')}</h2>
+          <h2 className="mb-3 text-sm font-bold">{t('documents.stayDetails')}</h2>
           <div className="grid grid-cols-3 gap-x-6 gap-y-4">
             <Field
               label={t('reservation.room')}

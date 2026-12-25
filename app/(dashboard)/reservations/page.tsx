@@ -56,8 +56,8 @@ function ReservationsList() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="font-display text-[28px] md:text-[34px] leading-tight font-bold tracking-tight text-secondary">{t('nav.reservations')}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="page-title text-secondary">{t('nav.reservations')}</h1>
         <div className="flex items-center gap-2">
           <Link href="/reservations/walkin">
             <Button size="sm" variant="outline">
@@ -81,7 +81,7 @@ function ReservationsList() {
             key={key}
             onClick={() => setFilter(key)}
             className={cn(
-              'px-4 min-h-9 rounded-full text-sm font-medium transition active:scale-[0.97]',
+              'px-4 min-h-9 rounded-xl text-sm font-medium transition',
               filter === key
                 ? 'bg-secondary text-white shadow-sm'
                 : 'bg-white ring-1 ring-black/5 text-secondary hover:bg-black/[0.03]'
@@ -108,7 +108,7 @@ function ReservationsList() {
           <Spinner size="lg" />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="text-center py-12 text-gray-400">
+        <div className="text-center py-12 text-gray-500">
           <CalendarDays className="h-12 w-12 mx-auto mb-3 opacity-40" />
           <p>{t('common.noResults')}</p>
         </div>
@@ -119,13 +119,13 @@ function ReservationsList() {
             <table className="w-full">
               <thead className="border-b border-black/5">
                 <tr>
-                  <th className="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{t('reservation.guest')}</th>
-                  <th className="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{t('reservation.room')}</th>
-                  <th className="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{t('reservation.checkIn')}</th>
-                  <th className="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{t('reservation.checkOut')}</th>
-                  <th className="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{t('reservation.nights')}</th>
-                  <th className="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{t('reservation.total')}</th>
-                  <th className="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{t('reservation.status.label')}</th>
+                  <th className="px-4 py-3 text-left text-[13px] font-semibold text-gray-500">{t('reservation.guest')}</th>
+                  <th className="px-4 py-3 text-left text-[13px] font-semibold text-gray-500">{t('reservation.room')}</th>
+                  <th className="px-4 py-3 text-left text-[13px] font-semibold text-gray-500">{t('reservation.checkIn')}</th>
+                  <th className="px-4 py-3 text-left text-[13px] font-semibold text-gray-500">{t('reservation.checkOut')}</th>
+                  <th className="px-4 py-3 text-left text-[13px] font-semibold text-gray-500">{t('reservation.nights')}</th>
+                  <th className="px-4 py-3 text-left text-[13px] font-semibold text-gray-500">{t('reservation.total')}</th>
+                  <th className="px-4 py-3 text-left text-[13px] font-semibold text-gray-500">{t('reservation.status.label')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-black/5">
@@ -142,7 +142,7 @@ function ReservationsList() {
                           <p className="font-medium text-sm text-secondary">
                             {r.guest?.first_name} {r.guest?.last_name}
                           </p>
-                          <p className="text-xs text-gray-400">{r.guest?.phone}</p>
+                          <p className="text-xs text-gray-500">{r.guest?.phone}</p>
                         </div>
                       </td>
                       <td className="px-4 py-3 text-sm text-secondary font-medium">{r.room?.number}</td>
@@ -178,7 +178,7 @@ function ReservationsList() {
                       </div>
                       <ReservationStatusBadge status={r.status} />
                     </div>
-                    <div className="flex items-center justify-between text-xs text-gray-400">
+                    <div className="flex items-center justify-between text-xs text-gray-500">
                       <span>{formatDate(r.check_in_date)} → {formatDate(r.check_out_date)}</span>
                       <span className="font-medium text-secondary">
                         {formatCurrency(nights * r.rate_per_night)}

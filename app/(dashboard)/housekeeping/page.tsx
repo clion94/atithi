@@ -67,8 +67,8 @@ export default function HousekeepingPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-[28px] md:text-[34px] leading-tight font-bold tracking-tight text-secondary">{t('housekeeping.title')}</h1>
-        <span className="text-sm text-gray-500">{filtered.length} rooms</span>
+        <h1 className="page-title text-secondary">{t('housekeeping.title')}</h1>
+        <span className="text-sm text-gray-500">{t('room.count', { count: filtered.length })}</span>
       </div>
 
       {/* Filter tabs */}
@@ -78,7 +78,7 @@ export default function HousekeepingPage() {
             key={key}
             onClick={() => setFilter(key)}
             className={cn(
-              'px-4 min-h-9 rounded-full text-sm font-medium transition active:scale-[0.97]',
+              'px-4 min-h-9 rounded-xl text-sm font-medium transition',
               filter === key
                 ? 'bg-secondary text-white shadow-sm'
                 : 'bg-white ring-1 ring-black/5 text-secondary hover:bg-black/[0.03]'
@@ -98,13 +98,13 @@ export default function HousekeepingPage() {
           >
             <div className="flex items-center justify-between mb-3">
               <div>
-                <span className="font-bold text-secondary text-xl">Room {room.number}</span>
-                <p className="text-xs text-gray-500 capitalize">{room.room_type}</p>
+                <span className="room-number text-3xl text-secondary" aria-label={t('room.title', { room: room.number })}>{room.number}</span>
+                <p className="text-sm text-gray-500 mt-1">{t(`room.type_options.${room.room_type}`)}</p>
               </div>
               <RoomStatusBadge status={room.status} />
             </div>
 
-            <div className="flex items-center gap-1 text-xs text-gray-400 mb-4">
+            <div className="flex items-center gap-1 text-xs text-gray-500 mb-4">
               <Clock className="h-3 w-3" />
               <span>{formatDateTime(room.updated_at)}</span>
             </div>
@@ -160,9 +160,9 @@ export default function HousekeepingPage() {
       </div>
 
       {filtered.length === 0 && (
-        <div className="text-center py-12 text-gray-400">
+        <div className="text-center py-12 text-gray-500">
           <Sparkles className="h-12 w-12 mx-auto mb-3 opacity-40" />
-          <p>All rooms are up to date!</p>
+          <p>{t('housekeeping.nothingHere')}</p>
         </div>
       )}
     </div>

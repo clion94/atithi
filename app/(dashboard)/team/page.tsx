@@ -50,7 +50,7 @@ export default function TeamPage() {
 
   if (!me) return null
   if (!allowed) {
-    return <p className="text-center py-12 text-gray-400">{t('team.noAccess')}</p>
+    return <p className="text-center py-12 text-gray-500">{t('team.noAccess')}</p>
   }
 
   const adminReady = status.data?.adminConfigured !== false
@@ -125,7 +125,7 @@ export default function TeamPage() {
   return (
     <div className="space-y-6 max-w-3xl">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="font-display text-[28px] md:text-[34px] leading-tight font-bold tracking-tight text-secondary">
+        <h1 className="page-title text-secondary">
           {t('team.title')}
         </h1>
         <Button size="sm" onClick={() => setAddOpen(true)} disabled={!adminReady}>
@@ -165,9 +165,9 @@ export default function TeamPage() {
                       <div className="min-w-0">
                         <p className="font-medium text-secondary truncate">
                           {member.full_name ?? member.email}
-                          {isMe && <span className="ml-2 text-xs text-gray-400">{t('team.you')}</span>}
+                          {isMe && <span className="ml-2 text-xs text-gray-500">{t('team.you')}</span>}
                         </p>
-                        <p className="text-xs text-gray-400 truncate">{member.email}</p>
+                        <p className="text-xs text-gray-500 truncate">{member.email}</p>
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -226,7 +226,7 @@ export default function TeamPage() {
               <Spinner />
             </div>
           ) : activity.data.length === 0 ? (
-            <p className="text-center py-8 text-gray-400">{t('team.noActivity')}</p>
+            <p className="text-center py-8 text-gray-500">{t('team.noActivity')}</p>
           ) : (
             <ul className="divide-y divide-black/5" aria-label={t('team.activity')}>
               {activity.data.map((entry) => {
@@ -234,7 +234,7 @@ export default function TeamPage() {
                 return (
                   <li key={entry.id} className="flex items-start justify-between gap-4 px-4 py-3">
                     <p className="text-sm text-secondary">{t(msg.key, msg.values)}</p>
-                    <time dateTime={entry.created_at} className="shrink-0 text-xs text-gray-400 tabular-nums">
+                    <time dateTime={entry.created_at} className="shrink-0 text-xs text-gray-500 tabular-nums">
                       {formatDateTime(entry.created_at)}
                     </time>
                   </li>

@@ -1,10 +1,10 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
 import { Plus } from 'lucide-react'
 import Card from '@/components/ui/Card'
+import RoomRack from '@/components/rooms/RoomRack'
 import Button from '@/components/ui/Button'
 import Spinner from '@/components/ui/Spinner'
 import { ReservationStatusBadge } from '@/components/ui/Badge'
@@ -28,62 +28,46 @@ export default function DashboardPage() {
     return <ErrorState message={`${t('common.error')}: ${error.message}`} onRetry={() => refetch()} />
   }
 
+  const available = stats?.available ?? 0
   const totalRooms = stats?.total_rooms ?? 0
-  const occupancyRate = totalRooms > 0
-    ? Math.round(((stats?.occupied ?? 0) / totalRooms) * 100)
-    : 0
+  const occupied = stats?.occupied ?? 0
+  const rate = totalRooms > 0 ? Math.round((occupied / totalRooms) * 100) : 0
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="font-display text-[28px] md:text-[34px] leading-tight font-bold tracking-tight text-secondary">
-          {t('nav.dashboard')}
-        </h1>
-        <Link href="/reservations/new">
-          <Button size="sm">
-            <Plus className="h-4 w-4" />
-            {t('actions.newReservation')}
-          </Button>
-        </Link>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="page-title text-secondary">
+            {t('dashboard.headline', { available, total: totalRooms })}
+          </h1>
+          <p className="text-gray-600 mt-1">{t('dashboard.summary', { occupied, rate })}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/reservations/walkin">
+            <Button>{t('actions.walkInCheckIn')}</Button>
+          </Link>
+          <Link href="/reservations/new">
+            <Button variant="outline">
+              <Plus className="h-4 w-4" />
+              {t('actions.newReservation')}
+            </Button>
+          </Link>
+        </div>
       </div>
 
-      {/* Stats row */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <StatCard
-          label={t('dashboard.occupied')}
-          value={stats?.occupied ?? 0}
-          icon="occupancy"
-          sub={`${occupancyRate}% ${t('dashboard.occupancyRate').toLowerCase()}`}
-        />
-        <StatCard
-          label={t('dashboard.available')}
-          value={stats?.available ?? 0}
-          icon="rooms"
-          sub={t('dashboard.ofSellable', { rooms: totalRooms })}
-        />
-        <StatCard
-          label={t('dashboard.arrivalsToday')}
-          value={stats?.checkins_today ?? 0}
-          icon="checkin"
-        />
-        <StatCard
-          label={t('dashboard.departuresToday')}
-          value={stats?.checkouts_today ?? 0}
-          icon="checkout"
-        />
-      </div>
+      <RoomRack />
 
       {/* Today lists */}
       <div className="grid md:grid-cols-2 gap-6">
         <Card>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-[17px] font-semibold tracking-tight text-secondary">{t('dashboard.todayArrivals')}</h2>
+            <h2 className="text-[17px] font-semibold tracking-tight text-secondary">{t('dashboard.todayArrivals')} ({stats?.checkins_today ?? 0})</h2>
             <Link href="/reservations?filter=arrivals" className="text-xs text-primary hover:underline">
               {t('actions.viewAll')}
             </Link>
           </div>
           {(stats?.arrivals.length ?? 0) === 0 ? (
-            <p className="text-sm text-gray-400 py-4 text-center">{t('common.noResults')}</p>
+            <p className="text-sm text-gray-500 py-4 text-center">{t('common.noResults')}</p>
           ) : (
             <div className="space-y-3">
               {stats?.arrivals.slice(0, 5).map((r) => (
@@ -97,7 +81,7 @@ export default function DashboardPage() {
                     </div>
                     <div className="text-right">
                       <ReservationStatusBadge status={r.status} />
-                      <p className="text-xs text-gray-400 mt-1">{formatDate(r.check_in_date)}</p>
+                      <p className="text-xs text-gray-500 mt-1">{formatDate(r.check_in_date)}</p>
                     </div>
                   </div>
                 </Link>
@@ -108,13 +92,13 @@ export default function DashboardPage() {
 
         <Card>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-[17px] font-semibold tracking-tight text-secondary">{t('dashboard.todayDepartures')}</h2>
+            <h2 className="text-[17px] font-semibold tracking-tight text-secondary">{t('dashboard.todayDepartures')} ({stats?.checkouts_today ?? 0})</h2>
             <Link href="/reservations?filter=departures" className="text-xs text-primary hover:underline">
               {t('actions.viewAll')}
             </Link>
           </div>
           {(stats?.departures.length ?? 0) === 0 ? (
-            <p className="text-sm text-gray-400 py-4 text-center">{t('common.noResults')}</p>
+            <p className="text-sm text-gray-500 py-4 text-center">{t('common.noResults')}</p>
           ) : (
             <div className="space-y-3">
               {stats?.departures.slice(0, 5).map((r) => (
@@ -128,7 +112,7 @@ export default function DashboardPage() {
                     </div>
                     <div className="text-right">
                       <ReservationStatusBadge status={r.status} />
-                      <p className="text-xs text-gray-400 mt-1">{formatDate(r.check_out_date)}</p>
+                      <p className="text-xs text-gray-500 mt-1">{formatDate(r.check_out_date)}</p>
                     </div>
                   </div>
                 </Link>
@@ -138,62 +122,6 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      {/* Quick Actions */}
-      <Card>
-        <h2 className="text-[17px] font-semibold tracking-tight text-secondary mb-4">{t('dashboard.quickActions')}</h2>
-        <div className="flex flex-wrap gap-3">
-          <Link href="/reservations/walkin">
-            <Button variant="primary">
-              <Image src="/filled/checkin.svg" alt="" width={16} height={16} />
-              {t('actions.walkInCheckIn')}
-            </Button>
-          </Link>
-          <Link href="/reservations/new">
-            <Button variant="outline">
-              <Plus className="h-4 w-4" />
-              {t('reservation.new')}
-            </Button>
-          </Link>
-          <Link href="/rooms">
-            <Button variant="outline">
-              {t('nav.rooms')}
-            </Button>
-          </Link>
-          <Link href="/housekeeping">
-            <Button variant="outline">{t('nav.housekeeping')}</Button>
-          </Link>
-          <Link href="/reports">
-            <Button variant="outline">{t('nav.reports')}</Button>
-          </Link>
-        </div>
-      </Card>
     </div>
-  )
-}
-
-function StatCard({
-  label,
-  value,
-  icon,
-  sub,
-}: {
-  label: string
-  value: number
-  icon: string
-  sub?: string
-}) {
-  return (
-    <Card padding="sm">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{label}</p>
-          <p className="text-3xl font-bold text-secondary mt-1">{value}</p>
-          {sub && <p className="text-xs text-gray-400 mt-0.5">{sub}</p>}
-        </div>
-        <div className="p-2.5 bg-primary/10 rounded-xl">
-          <Image src={`/duotone/${icon}.svg`} alt="" width={28} height={28} />
-        </div>
-      </div>
-    </Card>
   )
 }

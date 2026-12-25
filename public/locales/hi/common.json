@@ -93,7 +93,14 @@
     },
     "newStatus": "नई स्थिति",
     "notesOptional": "नोट (वैकल्पिक)",
-    "statusUpdated": "कमरे की स्थिति अपडेट हुई"
+    "statusUpdated": "कमरे की स्थिति अपडेट हुई",
+    "allStatuses": "सभी स्थितियाँ",
+    "allTypes": "सभी प्रकार",
+    "count_one": "{{count}} कमरा",
+    "count_other": "{{count}} कमरे",
+    "updateTitle": "कमरा {{room}}: स्थिति बदलें",
+    "title": "कमरा {{room}}",
+    "perNight": "{{rate}} प्रति रात"
   },
   "guest": {
     "firstName": "पहला नाम",
@@ -144,7 +151,8 @@
     "markInspected": "जांचा गया दर्ज करें",
     "markClean": "साफ दर्ज करें",
     "markDirty": "गंदा दर्ज करें",
-    "clearDnd": "परेशान न करें हटाएं"
+    "clearDnd": "परेशान न करें हटाएं",
+    "nothingHere": "इस फ़िल्टर में कोई कमरा नहीं है।"
   },
   "reports": {
     "daily": "दैनिक रिपोर्ट",
@@ -249,7 +257,13 @@
     "todayDepartures": "आज के प्रस्थान",
     "quickActions": "त्वरित क्रियाएं",
     "occupancyRate": "अधिभोग दर",
-    "ofSellable": "{{rooms}} बिकने योग्य कमरों में से"
+    "ofSellable": "{{rooms}} बिकने योग्य कमरों में से",
+    "headline": "{{total}} में से {{available}} कमरे उपलब्ध",
+    "summary": "{{occupied}} भरे हुए, {{rate}}% ऑक्यूपेंसी",
+    "roomRack": "कमरा बोर्ड",
+    "dueOut": "आज चेक-आउट",
+    "arriving": "आने वाले",
+    "vacant": "बुकिंग के लिए तैयार"
   },
   "filters": {
     "all": "सभी",

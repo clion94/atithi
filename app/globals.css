@@ -1,4 +1,9 @@
 @import "tailwindcss";
+/* Anek (Ek Type) is one family drawn for Latin, Devanagari and Gujarati, so the three
+   UI languages share the same weights and proportions. Self-hosted, loaded by unicode range. */
+@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource-variable/anek-devanagari/wdth.css";
+@import "@fontsource-variable/anek-gujarati/wdth.css";
 
 @theme {
   /* Brand colors */
@@ -11,7 +16,7 @@
   --color-secondary-light: #34306A;
   --color-accent: #E0457B;
   --color-accent-light: #F472A0;
-  --color-surface: #F6F5FA;
+  --color-surface: #EFEEF4;
   --color-error: #DC2626;
   --color-success: #16A34A;
   --color-warning: #D97706;
@@ -23,18 +28,19 @@
   --color-status-out-of-order: #DC2626;
   --color-status-dnd: #6B7280;
 
-  /* Typography: Apple system font (SF Pro on Apple devices), with fallbacks that
-     also cover Devanagari and Gujarati for the Hindi and Gujarati locales. */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-    "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Noto Sans Devanagari",
-    "Noto Sans Gujarati", system-ui, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",
-    Roboto, "Helvetica Neue", "Noto Sans", "Noto Sans Devanagari",
-    "Noto Sans Gujarati", system-ui, sans-serif;
+  /* Typography */
+  --font-sans: "Anek Latin Variable", "Anek Devanagari Variable", "Anek Gujarati Variable",
+    system-ui, sans-serif;
+  --font-display: var(--font-sans);
 
-  /* Elevation: soft, layered shadows instead of hard borders */
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.04);
-  --shadow-float: 0 8px 30px rgb(0 0 0 / 0.12), 0 2px 8px rgb(0 0 0 / 0.06);
+  /* Shape: small for controls, a little larger for panels. Edges come from a
+     hairline ring; only things that float (menus, dialogs) cast a shadow. */
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 14px;
+  --shadow-card: 0 0 #0000;
+  --shadow-float: 0 12px 32px rgb(29 26 59 / 0.18);
 
   /* Motion */
   --animate-fade-in: fade-in 180ms ease-out;
@@ -63,25 +69,32 @@ html {
 body {
   background-color: var(--color-surface);
   font-family: var(--font-sans);
-  color: #1d1d1f;
-  font-size: 15px;
+  color: var(--color-secondary);
+  font-size: 16px;
   line-height: 1.45;
-  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-/* Large-title feel for page headings */
-h1 {
-  letter-spacing: -0.025em;
+/* Page headings: the one place the type goes wide. */
+.page-title {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 700;
+  font-stretch: 115%;
 }
-h2, h3 {
-  letter-spacing: -0.015em;
+
+/* A room number as stamped on a key tag: narrow, heavy, lining figures. */
+.room-number {
+  font-stretch: 80%;
+  font-weight: 750;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 ::selection {
-  background: rgb(224 123 0 / 0.2);
+  background: rgb(91 63 217 / 0.2);
 }
 
 *:focus-visible {

@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { BarChart3, TrendingUp } from 'lucide-react'
 import { useDailyReport } from '@/hooks/useReports'
 import { usePropertyToday } from '@/hooks/usePropertyToday'
 import ErrorState from '@/components/ui/ErrorState'
@@ -24,7 +23,7 @@ export default function ReportsPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-[28px] md:text-[34px] leading-tight font-bold tracking-tight text-secondary">{t('reports.daily')}</h1>
+        <h1 className="page-title text-secondary">{t('reports.daily')}</h1>
         <div className="w-44">
           <Input
             type="date"
@@ -47,36 +46,32 @@ export default function ReportsPage() {
             <ReportCard
               label={t('reports.occupancy')}
               value={`${report.occupancy}%`}
-              icon={<TrendingUp className="h-5 w-5 text-primary" />}
             />
             <ReportCard
               label={t('reports.roomsSold')}
               value={String(report.rooms_sold)}
-              icon={<BarChart3 className="h-5 w-5 text-accent" />}
             />
             <ReportCard
               label={t('reports.revenue')}
               value={formatCurrencyCompact(report.revenue)}
-              icon={<span className="text-success font-bold text-lg">$</span>}
             />
             <ReportCard
               label={t('reports.adr')}
               value={formatCurrencyCompact(report.adr)}
-              icon={<span className="text-secondary font-bold text-lg">∅</span>}
             />
           </div>
 
           <div className="grid grid-cols-3 gap-4">
             <Card padding="sm">
-              <p className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1">{t('reports.arrivals')}</p>
+              <p className="text-[13px] font-semibold text-gray-500 mb-1">{t('reports.arrivals')}</p>
               <p className="text-2xl font-bold text-secondary">{report.arrivals_count}</p>
             </Card>
             <Card padding="sm">
-              <p className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1">{t('reports.departures')}</p>
+              <p className="text-[13px] font-semibold text-gray-500 mb-1">{t('reports.departures')}</p>
               <p className="text-2xl font-bold text-secondary">{report.departures_count}</p>
             </Card>
             <Card padding="sm">
-              <p className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1">{t('reports.inHouse')}</p>
+              <p className="text-[13px] font-semibold text-gray-500 mb-1">{t('reports.inHouse')}</p>
               <p className="text-2xl font-bold text-secondary">{report.inhouse_count}</p>
             </Card>
           </div>
@@ -87,18 +82,18 @@ export default function ReportsPage() {
               <h2 className="text-[17px] font-semibold tracking-tight text-secondary">{t('reports.allReservations', { date: formatDate(date) })}</h2>
             </div>
             {report.reservations.length === 0 ? (
-              <div className="text-center py-8 text-gray-400">{t('reports.noActivity')}</div>
+              <div className="text-center py-8 text-gray-500">{t('reports.noActivity')}</div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead className="border-b border-black/5">
                     <tr>
-                      <th className="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{t('reservation.guest')}</th>
-                      <th className="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{t('reservation.room')}</th>
-                      <th className="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{t('reservation.checkIn')}</th>
-                      <th className="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{t('reservation.checkOut')}</th>
-                      <th className="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{t('reservation.rate')}</th>
-                      <th className="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">{t('reservation.status.label')}</th>
+                      <th className="px-4 py-3 text-left text-[13px] font-semibold text-gray-500">{t('reservation.guest')}</th>
+                      <th className="px-4 py-3 text-left text-[13px] font-semibold text-gray-500">{t('reservation.room')}</th>
+                      <th className="px-4 py-3 text-left text-[13px] font-semibold text-gray-500">{t('reservation.checkIn')}</th>
+                      <th className="px-4 py-3 text-left text-[13px] font-semibold text-gray-500">{t('reservation.checkOut')}</th>
+                      <th className="px-4 py-3 text-left text-[13px] font-semibold text-gray-500">{t('reservation.rate')}</th>
+                      <th className="px-4 py-3 text-left text-[13px] font-semibold text-gray-500">{t('reservation.status.label')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-black/5">
@@ -131,16 +126,11 @@ export default function ReportsPage() {
   )
 }
 
-function ReportCard({ label, value, icon }: { label: string; value: string; icon: React.ReactNode }) {
+function ReportCard({ label, value }: { label: string; value: string }) {
   return (
     <Card padding="sm">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider mb-1">{label}</p>
-          <p className="text-2xl font-bold text-secondary">{value}</p>
-        </div>
-        <div className="p-2.5 bg-black/[0.04] rounded-xl">{icon}</div>
-      </div>
+      <p className="text-[13px] font-semibold text-gray-500 mb-1">{label}</p>
+      <p className="text-2xl font-bold text-secondary">{value}</p>
     </Card>
   )
 }

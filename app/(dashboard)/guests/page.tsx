@@ -25,7 +25,7 @@ export default function GuestsPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-[28px] md:text-[34px] leading-tight font-bold tracking-tight text-secondary">{t('nav.guests')}</h1>
+        <h1 className="page-title text-secondary">{t('nav.guests')}</h1>
         <span className="text-sm text-gray-500">{t('guest.count', { count: guests.length })}{hasNextPage ? '+' : ''}</span>
       </div>
 
@@ -44,7 +44,7 @@ export default function GuestsPage() {
           <Spinner size="lg" />
         </div>
       ) : guests.length === 0 ? (
-        <div className="text-center py-12 text-gray-400">
+        <div className="text-center py-12 text-gray-500">
           <Users className="h-12 w-12 mx-auto mb-3 opacity-40" />
           <p>{t('common.noResults')}</p>
         </div>
@@ -67,7 +67,7 @@ export default function GuestsPage() {
                           <AlertTriangle className="inline h-3 w-3 text-error ml-2" />
                         )}
                       </p>
-                      <p className="text-xs text-gray-400">
+                      <p className="text-xs text-gray-500">
                         {guest.phone}{guest.email ? ` · ${guest.email}` : ''}
                       </p>
                     </div>
@@ -76,11 +76,11 @@ export default function GuestsPage() {
                     {guest.is_banned ? (
                       <Badge variant="red">{t('guest.banned')}</Badge>
                     ) : (
-                      <span className="text-xs text-gray-400">
+                      <span className="text-xs text-gray-500">
                         {guest.city ? `${guest.city}, ${guest.state}` : ''}
                       </span>
                     )}
-                    <p className="text-xs text-gray-300 mt-1">
+                    <p className="text-xs text-gray-500 mt-1">
                       {t('guest.since', { date: formatDate(guest.created_at) })}
                     </p>
                   </div>

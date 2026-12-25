@@ -23,7 +23,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           id={inputId}
           className={cn(
-            'w-full rounded-xl border-0 bg-white px-3.5 min-h-11 text-[15px] text-secondary placeholder:text-gray-400 ring-1 ring-inset ring-black/10 transition',
+            'w-full rounded-xl border-0 bg-white px-3.5 min-h-11 text-[15px] text-secondary placeholder:text-gray-500 ring-1 ring-inset ring-black/10 transition',
             'focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary',
             error && 'ring-error/60 focus:ring-error',
             props.disabled && 'bg-gray-100 cursor-not-allowed opacity-60',
