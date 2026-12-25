@@ -34,8 +34,8 @@ const BAR_STYLE: Record<ReservationStatus, string> = {
   confirmed: 'bg-blue-100 text-blue-800 ring-blue-300',
   checked_in: 'bg-green-100 text-green-800 ring-green-300',
   checked_out: 'bg-gray-100 text-gray-500 ring-gray-200',
-  cancelled: 'bg-gray-100 text-gray-400 ring-gray-200',
-  no_show: 'bg-gray-100 text-gray-400 ring-gray-200',
+  cancelled: 'bg-gray-100 text-gray-500 ring-gray-200',
+  no_show: 'bg-gray-100 text-gray-500 ring-gray-200',
 }
 
 const ROW_HEIGHT = 52
@@ -80,7 +80,7 @@ export default function CalendarPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-[28px] md:text-[34px] leading-tight font-bold tracking-tight text-secondary">
+          <h1 className="page-title text-secondary">
             {t('calendar.title')}
           </h1>
           {start && lastDay && (
@@ -118,7 +118,7 @@ export default function CalendarPage() {
           <Spinner size="lg" />
         </div>
       ) : rooms.length === 0 ? (
-        <p className="text-center py-12 text-gray-400">{t('common.noResults')}</p>
+        <p className="text-center py-12 text-gray-500">{t('common.noResults')}</p>
       ) : (
         <div className="overflow-x-auto rounded-2xl bg-white shadow-card ring-1 ring-black/5">
           <div
@@ -131,7 +131,7 @@ export default function CalendarPage() {
           >
             {/* Header */}
             <div
-              className="sticky left-0 z-20 flex items-end bg-white px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-gray-500 border-b border-black/5"
+              className="sticky left-0 z-20 flex items-end bg-white px-3 pb-2 text-[13px] font-semibold text-gray-500 border-b border-black/5"
               style={{ gridRow: 1, gridColumn: 1 }}
             >
               {t('nav.rooms')}
@@ -148,9 +148,9 @@ export default function CalendarPage() {
                     label.isWeekend && d !== today && 'bg-black/[0.02]'
                   )}
                 >
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">{label.weekday}</span>
+                  <span className="text-[13px] font-semibold text-gray-500">{label.weekday}</span>
                   <span className={cn('text-base font-bold', d === today ? 'text-primary' : 'text-secondary')}>{label.day}</span>
-                  <span className="text-[10px] tabular-nums text-gray-400" title={t('calendar.occupied', { count: occupancy[i] })}>
+                  <span className="text-[10px] tabular-nums text-gray-500" title={t('calendar.occupied', { count: occupancy[i] })}>
                     {occupancy[i]}/{sellable}
                   </span>
                 </div>
@@ -170,7 +170,7 @@ export default function CalendarPage() {
                     <span className={cn('h-2.5 w-2.5 shrink-0 rounded-full', STATUS_DOT[room.status])} title={t(`room.status.${room.status}`)} />
                     <div className="min-w-0">
                       <p className="text-sm font-bold text-secondary leading-tight">{room.number}</p>
-                      <p className="truncate text-[11px] text-gray-400 leading-tight">{t(`room.type_options.${room.room_type}`)}</p>
+                      <p className="truncate text-[11px] text-gray-500 leading-tight">{t(`room.type_options.${room.room_type}`)}</p>
                     </div>
                   </div>
 

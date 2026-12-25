@@ -85,7 +85,7 @@ function ToastItem({ toast, onRemove }: { toast: Toast; onRemove: (id: string) =
       <button
         onClick={() => onRemove(toast.id)}
         aria-label={t('common.dismiss')}
-        className="text-gray-400 hover:text-gray-600 flex-shrink-0"
+        className="text-gray-500 hover:text-gray-600 flex-shrink-0"
       >
         <X className="h-4 w-4" />
       </button>

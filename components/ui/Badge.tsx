@@ -1,3 +1,6 @@
+'use client'
+
+import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils/cn'
 import type { RoomStatus, ReservationStatus } from '@/types'
 
@@ -23,7 +26,7 @@ export default function Badge({ variant = 'gray', children, className }: BadgePr
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-tight',
+        'inline-flex items-center rounded-lg px-2 py-0.5 text-[13px] font-semibold whitespace-nowrap',
         variantClasses[variant],
         className
       )}
@@ -33,26 +36,28 @@ export default function Badge({ variant = 'gray', children, className }: BadgePr
   )
 }
 
+const ROOM_VARIANT: Record<RoomStatus, BadgeVariant> = {
+  clean: 'green',
+  dirty: 'amber',
+  inspected: 'blue',
+  out_of_order: 'red',
+  do_not_disturb: 'gray',
+}
+
+const RESERVATION_VARIANT: Record<ReservationStatus, BadgeVariant> = {
+  confirmed: 'blue',
+  checked_in: 'green',
+  checked_out: 'gray',
+  cancelled: 'red',
+  no_show: 'amber',
+}
+
 export function RoomStatusBadge({ status }: { status: RoomStatus }) {
-  const map: Record<RoomStatus, { variant: BadgeVariant; label: string }> = {
-    clean: { variant: 'green', label: 'Clean' },
-    dirty: { variant: 'amber', label: 'Dirty' },
-    inspected: { variant: 'blue', label: 'Inspected' },
-    out_of_order: { variant: 'red', label: 'Out of Order' },
-    do_not_disturb: { variant: 'gray', label: 'DND' },
-  }
-  const { variant, label } = map[status]
-  return <Badge variant={variant}>{label}</Badge>
+  const { t } = useTranslation()
+  return <Badge variant={ROOM_VARIANT[status]}>{t(`room.status.${status}`)}</Badge>
 }
 
 export function ReservationStatusBadge({ status }: { status: ReservationStatus }) {
-  const map: Record<ReservationStatus, { variant: BadgeVariant; label: string }> = {
-    confirmed: { variant: 'blue', label: 'Confirmed' },
-    checked_in: { variant: 'green', label: 'Checked In' },
-    checked_out: { variant: 'gray', label: 'Checked Out' },
-    cancelled: { variant: 'red', label: 'Cancelled' },
-    no_show: { variant: 'amber', label: 'No Show' },
-  }
-  const { variant, label } = map[status]
-  return <Badge variant={variant}>{label}</Badge>
+  const { t } = useTranslation()
+  return <Badge variant={RESERVATION_VARIANT[status]}>{t(`reservation.status.${status}`)}</Badge>
 }

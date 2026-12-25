@@ -49,7 +49,7 @@ export default function Sheet({ title, backHref, subtitle, children }: SheetProp
             <p className="text-sm text-gray-600">{[property?.phone, property?.email].filter(Boolean).join(' · ')}</p>
           </div>
           <div className="text-right">
-            <p className="font-display text-xl font-bold uppercase tracking-wide">{title}</p>
+            <p className="font-display text-xl font-bold">{title}</p>
             {subtitle && <div className="mt-1 text-sm text-gray-600">{subtitle}</div>}
           </div>
         </header>
@@ -63,7 +63,7 @@ export default function Sheet({ title, backHref, subtitle, children }: SheetProp
 export function Field({ label, value, className }: { label: string; value?: ReactNode; className?: string }) {
   return (
     <div className={className}>
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">{label}</p>
+      <p className="text-[13px] font-semibold text-gray-500">{label}</p>
       <p className="mt-0.5 min-h-[1.75rem] border-b border-gray-300 pb-0.5 text-sm font-medium">{value}</p>
     </div>
   )

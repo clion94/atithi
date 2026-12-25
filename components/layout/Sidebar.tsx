@@ -37,7 +37,7 @@ export default function Sidebar() {
   }
 
   return (
-    <aside className="hidden md:flex md:flex-col md:w-64 bg-gradient-to-b from-secondary to-[#14122b] min-h-screen sticky top-0 h-screen print:hidden">
+    <aside className="hidden md:flex md:flex-col md:w-64 bg-secondary min-h-screen sticky top-0 h-screen print:hidden">
       {/* Logo */}
       <div className="px-6 py-5 border-b border-white/8">
         <Logo size={44} onDark />
@@ -57,8 +57,8 @@ export default function Sidebar() {
               className={cn(
                 'flex items-center gap-3 px-3 min-h-11 rounded-xl text-[15px] font-medium tracking-tight transition-colors',
                 isActive
-                  ? 'bg-white/15 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)]'
-                  : 'text-white/60 hover:bg-white/8 hover:text-white/90'
+                  ? 'bg-white/15 text-white'
+                  : 'text-white/75 hover:bg-white/8 hover:text-white/90'
               )}
             >
               <NavIcon name={icon} active={isActive} />
@@ -72,14 +72,14 @@ export default function Sidebar() {
       <div className="px-3 py-4 border-t border-white/8 space-y-1">
         <Link
           href="/settings"
-          className="flex items-center gap-3 px-3 min-h-11 rounded-xl text-[15px] font-medium tracking-tight text-white/60 hover:bg-white/8 hover:text-white/90 transition-colors"
+          className="flex items-center gap-3 px-3 min-h-11 rounded-xl text-[15px] font-medium tracking-tight text-white/75 hover:bg-white/8 hover:text-white/90 transition-colors"
         >
           <NavIcon name="settings" active={pathname === '/settings'} />
           {t('nav.settings')}
         </Link>
         <button
           onClick={handleSignOut}
-          className="w-full flex items-center gap-3 px-3 min-h-11 rounded-xl text-[15px] font-medium tracking-tight text-white/60 hover:bg-white/8 hover:text-white/90 transition-colors"
+          className="w-full flex items-center gap-3 px-3 min-h-11 rounded-xl text-[15px] font-medium tracking-tight text-white/75 hover:bg-white/8 hover:text-white/90 transition-colors"
         >
           <Image src="/outline/logout.svg" alt="" width={22} height={22} className="shrink-0" />
           {t('actions.signOut')}

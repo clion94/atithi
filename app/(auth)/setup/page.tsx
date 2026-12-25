@@ -85,7 +85,7 @@ export default function SetupPage() {
         <form onSubmit={handleSubmit(onSubmit)} className="px-8 py-6 space-y-5">
           {/* Your name */}
           <div>
-            <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-3">{t('setup.aboutYou')}</p>
+            <p className="text-[13px] font-semibold text-gray-500 mb-3">{t('setup.aboutYou')}</p>
             <Input
               label={t('setup.yourName')}
               placeholder={t('setup.yourNamePlaceholder')}
@@ -98,7 +98,7 @@ export default function SetupPage() {
 
           {/* Property details */}
           <div>
-            <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-3">{t('setup.propertyDetails')}</p>
+            <p className="text-[13px] font-semibold text-gray-500 mb-3">{t('setup.propertyDetails')}</p>
             <div className="space-y-4">
               <Input
                 label={t('setup.propertyName')}
@@ -135,7 +135,7 @@ export default function SetupPage() {
 
           {/* Times & timezone */}
           <div>
-            <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-3">{t('setup.hours')}</p>
+            <p className="text-[13px] font-semibold text-gray-500 mb-3">{t('setup.hours')}</p>
             <div className="space-y-4">
               <Select
                 label={t('settings.timezone')}
@@ -164,7 +164,7 @@ export default function SetupPage() {
             {loading ? t('setup.creating') : t('setup.create')}
           </Button>
 
-          <p className="text-center text-xs text-gray-400">
+          <p className="text-center text-xs text-gray-500">
             {t('setup.footer')}
           </p>
         </form>

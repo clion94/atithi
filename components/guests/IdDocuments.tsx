@@ -121,7 +121,7 @@ export default function IdDocuments({ guest, canDelete }: IdDocumentsProps) {
           <Spinner />
         </div>
       ) : docs.data.length === 0 ? (
-        <p className="py-6 text-center text-sm text-gray-400">{t('documents.noPhotos')}</p>
+        <p className="py-6 text-center text-sm text-gray-500">{t('documents.noPhotos')}</p>
       ) : (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {docs.data.map((doc) => (
@@ -137,20 +137,20 @@ export default function IdDocuments({ guest, canDelete }: IdDocumentsProps) {
                   />
                 </a>
               ) : (
-                <div className="grid aspect-[4/3] place-items-center bg-black/5 text-xs text-gray-400">
+                <div className="grid aspect-[4/3] place-items-center bg-black/5 text-xs text-gray-500">
                   {t('documents.unavailable')}
                 </div>
               )}
               <div className="flex items-center justify-between gap-2 px-3 py-2">
                 <div className="min-w-0">
                   <p className="truncate text-xs font-semibold text-secondary">{t(`documents.kinds.${doc.kind}`)}</p>
-                  <p className="truncate text-[11px] text-gray-400">{formatDateTime(doc.created_at)}</p>
+                  <p className="truncate text-[11px] text-gray-500">{formatDateTime(doc.created_at)}</p>
                 </div>
                 {canDelete && (
                   <button
                     onClick={() => setToDelete(doc)}
                     aria-label={t('documents.removePhoto')}
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-gray-400 hover:bg-red-50 hover:text-error"
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-gray-500 hover:bg-red-50 hover:text-error"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

@@ -148,7 +148,7 @@ export default function WalkInPage() {
         </Link>
         <div className="flex items-center gap-2.5">
           <Image src="/duotone/checkin.svg" alt="" width={28} height={28} />
-          <h1 className="font-display text-[28px] md:text-[34px] leading-tight font-bold tracking-tight text-secondary">{t('walkIn.title')}</h1>
+          <h1 className="page-title text-secondary">{t('walkIn.title')}</h1>
         </div>
       </div>
 
@@ -212,7 +212,7 @@ export default function WalkInPage() {
                   </button>
                 ))}
                 {availableRooms.length === 0 && (
-                  <p className="col-span-3 text-center text-gray-400 py-4">{t('walkIn.noRooms')}</p>
+                  <p className="col-span-3 text-center text-gray-500 py-4">{t('walkIn.noRooms')}</p>
                 )}
               </div>
             </>
@@ -285,7 +285,7 @@ export default function WalkInPage() {
                         <p className="font-medium text-secondary">
                           {guest.first_name} {guest.last_name}
                         </p>
-                        <p className="text-xs text-gray-400">{guest.phone} · {guest.email}</p>
+                        <p className="text-xs text-gray-500">{guest.phone} · {guest.email}</p>
                       </div>
                       {guest.is_banned && (
                         <div className="flex items-center gap-1 text-error text-xs">
@@ -297,7 +297,7 @@ export default function WalkInPage() {
                   </button>
                 ))}
                 {guests.length === 0 && (
-                  <p className="text-center text-gray-400 py-4">{t('common.noResults')}</p>
+                  <p className="text-center text-gray-500 py-4">{t('common.noResults')}</p>
                 )}
               </div>
             </>

@@ -93,7 +93,14 @@
     },
     "newStatus": "New status",
     "notesOptional": "Notes (optional)",
-    "statusUpdated": "Room status updated"
+    "statusUpdated": "Room status updated",
+    "allStatuses": "All statuses",
+    "allTypes": "All types",
+    "count_one": "{{count}} room",
+    "count_other": "{{count}} rooms",
+    "updateTitle": "Room {{room}}: update status",
+    "title": "Room {{room}}",
+    "perNight": "{{rate}} per night"
   },
   "guest": {
     "firstName": "First Name",
@@ -144,7 +151,8 @@
     "markInspected": "Mark inspected",
     "markClean": "Mark clean",
     "markDirty": "Mark dirty",
-    "clearDnd": "Clear DND"
+    "clearDnd": "Clear DND",
+    "nothingHere": "No rooms match this filter."
   },
   "reports": {
     "daily": "Daily Report",
@@ -249,7 +257,13 @@
     "todayDepartures": "Today's Departures",
     "quickActions": "Quick Actions",
     "occupancyRate": "Occupancy Rate",
-    "ofSellable": "of {{rooms}} sellable rooms"
+    "ofSellable": "of {{rooms}} sellable rooms",
+    "headline": "{{available}} of {{total}} rooms available",
+    "summary": "{{occupied}} occupied, {{rate}}% occupancy",
+    "roomRack": "Room rack",
+    "dueOut": "Due out",
+    "arriving": "Arriving",
+    "vacant": "Ready to sell"
   },
   "filters": {
     "all": "All",

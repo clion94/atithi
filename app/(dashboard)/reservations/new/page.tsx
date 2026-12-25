@@ -180,7 +180,7 @@ function NewReservationForm() {
             {t('actions.back')}
           </Button>
         </Link>
-        <h1 className="font-display text-[28px] md:text-[34px] leading-tight font-bold tracking-tight text-secondary">{t('reservation.new')}</h1>
+        <h1 className="page-title text-secondary">{t('reservation.new')}</h1>
       </div>
 
       {/* Step indicator */}
@@ -250,7 +250,7 @@ function NewReservationForm() {
                 ))}
               </div>
               {availableRooms.length === 0 && (
-                <p className="text-center text-gray-400 py-4">{t('reservation.noRoomsForDates')}</p>
+                <p className="text-center text-gray-500 py-4">{t('reservation.noRoomsForDates')}</p>
               )}
             </>
           )}
@@ -322,7 +322,7 @@ function NewReservationForm() {
                         <p className="font-medium text-secondary">
                           {guest.first_name} {guest.last_name}
                         </p>
-                        <p className="text-xs text-gray-400">{guest.phone} · {guest.email}</p>
+                        <p className="text-xs text-gray-500">{guest.phone} · {guest.email}</p>
                       </div>
                       {guest.is_banned && (
                         <div className="flex items-center gap-1 text-error text-xs">
@@ -334,7 +334,7 @@ function NewReservationForm() {
                   </button>
                 ))}
                 {guests.length === 0 && (
-                  <p className="text-center text-gray-400 py-4">{t('common.noResults')}</p>
+                  <p className="text-center text-gray-500 py-4">{t('common.noResults')}</p>
                 )}
               </div>
             </>

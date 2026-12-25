@@ -129,7 +129,7 @@ export default function GuestProfilePage() {
   }
 
   if (!guest) {
-    return <div className="text-center py-12 text-gray-400">{t('guest.notFound')}</div>
+    return <div className="text-center py-12 text-gray-500">{t('guest.notFound')}</div>
   }
 
   return (
@@ -141,7 +141,7 @@ export default function GuestProfilePage() {
             {t('actions.back')}
           </Button>
         </Link>
-        <h1 className="font-display text-[28px] md:text-[34px] leading-tight font-bold tracking-tight text-secondary">
+        <h1 className="page-title text-secondary">
           {guest.first_name} {guest.last_name}
         </h1>
         {guest.is_banned && (
@@ -268,7 +268,7 @@ export default function GuestProfilePage() {
       <Card>
         <h2 className="text-[17px] font-semibold tracking-tight text-secondary mb-4">{t('guest.stayHistory')}</h2>
         {reservations.length === 0 ? (
-          <p className="text-sm text-gray-400 py-4 text-center">{t('common.noResults')}</p>
+          <p className="text-sm text-gray-500 py-4 text-center">{t('common.noResults')}</p>
         ) : (
           <div className="space-y-3">
             {reservations.map((r) => {
@@ -280,7 +280,7 @@ export default function GuestProfilePage() {
                       <p className="font-medium text-secondary text-sm">
                         Room {r.room?.number}
                       </p>
-                      <p className="text-xs text-gray-400">
+                      <p className="text-xs text-gray-500">
                         {formatDate(r.check_in_date)} → {formatDate(r.check_out_date)} · {nights} nights
                       </p>
                     </div>

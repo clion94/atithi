@@ -153,7 +153,7 @@ export default function SettingsPage() {
     <div className="max-w-2xl mx-auto space-y-8">
       <div className="flex items-center gap-2.5">
         <Image src="/duotone/settings.svg" alt="" width={28} height={28} />
-        <h1 className="font-display text-[28px] md:text-[34px] leading-tight font-bold tracking-tight text-secondary">{t('nav.settings')}</h1>
+        <h1 className="page-title text-secondary">{t('nav.settings')}</h1>
       </div>
 
       {/* Property Settings */}
@@ -280,7 +280,7 @@ export default function SettingsPage() {
       </form>
 
       {/* App version */}
-      <p className="text-center text-xs text-gray-400 pb-4">
+      <p className="text-center text-xs text-gray-500 pb-4">
         {t('app.name')}
       </p>
     </div>

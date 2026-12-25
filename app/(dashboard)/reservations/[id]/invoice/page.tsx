@@ -28,7 +28,7 @@ export default function InvoicePage() {
 
   // Nothing is owed on a cancelled or no-show booking, so there is nothing to invoice.
   if (r.status === 'cancelled' || r.status === 'no_show') {
-    return <p className="py-12 text-center text-gray-400">{t('documents.noInvoice')}</p>
+    return <p className="py-12 text-center text-gray-500">{t('documents.noInvoice')}</p>
   }
 
   const g = r.guest
@@ -51,14 +51,14 @@ export default function InvoicePage() {
       <div className="space-y-8">
         <section className="grid grid-cols-2 gap-6 text-sm">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">{t('documents.billTo')}</p>
+            <p className="text-[13px] font-semibold text-gray-500">{t('documents.billTo')}</p>
             <p className="mt-1 font-semibold">{g ? `${g.first_name} ${g.last_name}` : ''}</p>
             {g?.address && <p className="text-gray-600">{g.address}</p>}
             {cityLine && <p className="text-gray-600">{cityLine}</p>}
             {g?.email && <p className="text-gray-600">{g.email}</p>}
           </div>
           <div className="text-right">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">{t('documents.stay')}</p>
+            <p className="text-[13px] font-semibold text-gray-500">{t('documents.stay')}</p>
             <p className="mt-1">
               {formatDate(r.check_in_date)} → {formatDate(r.check_out_date)}
             </p>
@@ -70,7 +70,7 @@ export default function InvoicePage() {
 
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b-2 border-secondary text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+            <tr className="border-b-2 border-secondary text-left text-[13px] font-semibold text-gray-500">
               <th className="py-2 pr-2">{t('documents.description')}</th>
               <th className="py-2 px-2 text-right">{t('documents.qty')}</th>
               <th className="py-2 px-2 text-right">{t('reservation.rate')}</th>

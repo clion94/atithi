@@ -61,7 +61,7 @@ export default function MobileNav() {
             className="fixed inset-0 bg-black/30 backdrop-blur-sm animate-fade-in z-40 md:hidden"
             onClick={() => setOpen(false)}
           />
-          <div className="fixed inset-y-0 left-0 w-72 bg-gradient-to-b from-secondary to-[#14122b] shadow-float z-50 md:hidden flex flex-col animate-slide-in">
+          <div className="fixed inset-y-0 left-0 w-72 bg-secondary shadow-float z-50 md:hidden flex flex-col animate-slide-in">
             <div className="flex items-center justify-between px-6 py-5 border-b border-white/8">
               <Logo size={40} onDark />
               <button
@@ -87,8 +87,8 @@ export default function MobileNav() {
                     className={cn(
                       'flex items-center gap-3 px-3 min-h-11 rounded-xl text-[15px] font-medium tracking-tight transition-colors',
                       isActive
-                        ? 'bg-white/15 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)]'
-                        : 'text-white/60 hover:bg-white/8 hover:text-white/90'
+                        ? 'bg-white/15 text-white'
+                        : 'text-white/75 hover:bg-white/8 hover:text-white/90'
                     )}
                   >
                     <NavIcon name={icon} active={isActive} />
@@ -102,14 +102,14 @@ export default function MobileNav() {
               <Link
                 href="/settings"
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-3 px-3 min-h-11 rounded-xl text-[15px] font-medium tracking-tight text-white/60 hover:bg-white/8 hover:text-white/90 transition-colors"
+                className="flex items-center gap-3 px-3 min-h-11 rounded-xl text-[15px] font-medium tracking-tight text-white/75 hover:bg-white/8 hover:text-white/90 transition-colors"
               >
                 <NavIcon name="settings" active={pathname === '/settings'} />
                 {t('nav.settings')}
               </Link>
               <button
                 onClick={handleSignOut}
-                className="w-full flex items-center gap-3 px-3 min-h-11 rounded-xl text-[15px] font-medium tracking-tight text-white/60 hover:bg-white/8 hover:text-white/90 transition-colors"
+                className="w-full flex items-center gap-3 px-3 min-h-11 rounded-xl text-[15px] font-medium tracking-tight text-white/75 hover:bg-white/8 hover:text-white/90 transition-colors"
               >
                 <Image src="/outline/logout.svg" alt="" width={22} height={22} className="shrink-0" />
                 {t('actions.signOut')}

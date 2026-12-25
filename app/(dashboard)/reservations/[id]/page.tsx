@@ -136,7 +136,7 @@ export default function ReservationDetailPage() {
   }
 
   if (!reservation) {
-    return <div className="text-center py-12 text-gray-400">{t('reservation.notFound')}</div>
+    return <div className="text-center py-12 text-gray-500">{t('reservation.notFound')}</div>
   }
 
   const nights = nightsBetween(reservation.check_in_date, reservation.check_out_date)
@@ -152,7 +152,7 @@ export default function ReservationDetailPage() {
           </Button>
         </Link>
         <div className="flex items-center gap-3">
-          <h1 className="font-display text-[28px] md:text-[34px] leading-tight font-bold tracking-tight text-secondary">{t('reservation.title')}</h1>
+          <h1 className="page-title text-secondary">{t('reservation.title')}</h1>
           <ReservationStatusBadge status={reservation.status} />
         </div>
       </div>
@@ -285,7 +285,7 @@ export default function ReservationDetailPage() {
               </div>
             </dl>
           ) : (
-            <p className="text-gray-400 text-sm">{t('reservation.noGuestInfo')}</p>
+            <p className="text-gray-500 text-sm">{t('reservation.noGuestInfo')}</p>
           )}
         </Card>
       </div>

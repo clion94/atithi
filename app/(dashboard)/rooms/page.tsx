@@ -19,16 +19,7 @@ import Spinner from '@/components/ui/Spinner'
 import { useToast } from '@/components/ui/Toast'
 import type { Room, RoomStatus } from '@/types'
 import { errorMessage } from '@/lib/utils/errors'
-import { cn } from '@/lib/utils/cn'
 import { formatCurrency } from '@/lib/utils/currency'
-
-const STATUS_DOT: Record<RoomStatus, string> = {
-  clean: 'bg-success',
-  dirty: 'bg-warning',
-  inspected: 'bg-blue-500',
-  out_of_order: 'bg-error',
-  do_not_disturb: 'bg-gray-400',
-}
 
 type FilterStatus = 'all' | RoomStatus
 
@@ -69,7 +60,7 @@ export default function RoomsPage() {
   })
 
   const statusOptions = [
-    { value: 'all', label: 'All Statuses' },
+    { value: 'all', label: t('room.allStatuses') },
     { value: 'clean', label: t('room.status.clean') },
     { value: 'dirty', label: t('room.status.dirty') },
     { value: 'inspected', label: t('room.status.inspected') },
@@ -78,7 +69,7 @@ export default function RoomsPage() {
   ]
 
   const typeOptions = [
-    { value: 'all', label: 'All Types' },
+    { value: 'all', label: t('room.allTypes') },
     { value: 'standard', label: t('room.type_options.standard') },
     { value: 'double', label: t('room.type_options.double') },
     { value: 'suite', label: t('room.type_options.suite') },
@@ -110,8 +101,8 @@ export default function RoomsPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-[28px] md:text-[34px] leading-tight font-bold tracking-tight text-secondary">{t('nav.rooms')}</h1>
-        <span className="text-sm text-gray-500">{filtered.length} rooms</span>
+        <h1 className="page-title text-secondary">{t('nav.rooms')}</h1>
+        <span className="text-sm text-gray-500">{t('room.count', { count: filtered.length })}</span>
       </div>
 
       {/* Filters */}
@@ -141,23 +132,18 @@ export default function RoomsPage() {
               setSelectedRoom(room)
               reset({ status: room.status, notes: room.notes ?? '' })
             }}
-            className={cn(
-              'bg-white rounded-2xl shadow-card ring-1 ring-black/5 p-4 text-left hover:shadow-float transition duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer'
-            )}
+            className="bg-white rounded-2xl ring-1 ring-black/10 p-4 text-left cursor-pointer transition-shadow hover:ring-2 hover:ring-primary"
           >
-            <div className="flex items-center gap-2 mb-2">
-              <span className={cn('h-2.5 w-2.5 rounded-full shrink-0', STATUS_DOT[room.status])} aria-hidden />
-              <span className="font-bold text-secondary text-lg">{room.number}</span>
-            </div>
-            <p className="text-xs text-gray-500 capitalize mb-2">{room.room_type}</p>
+            <p className="room-number text-3xl text-secondary">{room.number}</p>
+            <p className="text-sm text-gray-500 mt-1 mb-2">{t(`room.type_options.${room.room_type}`)}</p>
             <RoomStatusBadge status={room.status} />
-            <p className="text-xs text-gray-400 mt-2">{formatCurrency(room.base_rate)}/night</p>
+            <p className="text-xs text-gray-500 mt-2">{t('room.perNight', { rate: formatCurrency(room.base_rate) })}</p>
           </button>
         ))}
       </div>
 
       {filtered.length === 0 && (
-        <div className="text-center py-12 text-gray-400">
+        <div className="text-center py-12 text-gray-500">
           <BedDouble className="h-12 w-12 mx-auto mb-3 opacity-40" />
           <p>{t('common.noResults')}</p>
         </div>
@@ -167,13 +153,13 @@ export default function RoomsPage() {
       <Modal
         open={!!selectedRoom}
         onClose={() => { setSelectedRoom(null); reset() }}
-        title={`Room ${selectedRoom?.number} — Update Status`}
+        title={t('room.updateTitle', { room: selectedRoom?.number })}
         size="sm"
       >
         <form onSubmit={handleSubmit(handleStatusUpdate)} className="space-y-4">
           <div className="flex items-center gap-2 mb-2">
             <RoomStatusBadge status={selectedRoom?.status ?? 'clean'} />
-            <span className="text-sm text-gray-500 capitalize">{selectedRoom?.room_type} · Floor {selectedRoom?.floor ?? '—'}</span>
+            <span className="text-sm text-gray-500 capitalize">{selectedRoom && t(`room.type_options.${selectedRoom.room_type}`)}, {t('room.floor')} {selectedRoom?.floor ?? '—'}</span>
           </div>
           <Select
             label={t('room.newStatus')}
